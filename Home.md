@@ -48,11 +48,11 @@ Support
 Probably the easiest way to get up and running is to download and alter the example.
 These can be found at: [https://github.com/robotlegs/openfl-robotlegs-framework-examples](https://github.com/robotlegs/openfl-robotlegs-framework-examples)
 ### Meta Data
-OpenFL-Robotlegs relies on the @rtti meta data tag for dependency injection. This means that any class that needs objects injected into it should
-have the @rtti meta data tag declared just before the class declaration.
+OpenFL-Robotlegs relies on the meta reflection for dependency injection. This means that any class that needs objects injected into it should implement DescribedType (or extend a class that implements DescribedType).
 ```
-@:rtti
-class ClassName
+import org.swiftsuspenders.utils.DescribedType;
+
+class ClassName implements DescribedType
 {
    @inject public var injectedObject:SomeType;
    public function new() { }
@@ -107,9 +107,8 @@ import robotlegs.bender.framework.api.IConfig;
 import robotlegs.bender.framework.api.IInjector;
 import com.imagination.robotlegs.basic.commands.example.ExampleCommand;
 
-@:rtti
 @:keepSub
-class CommandConfig implements IConfig
+class CommandConfig implements IConfig implements DescribedType
 {
    @inject public var injector:IInjector;
    @inject public var mediatorMap:IMediatorMap;
@@ -144,7 +143,6 @@ Framework
 ### An Example Mediator
 The mediator we mapped above might look like this:
 ```
-@:rtti
 @:keepSub
 class UserProfileMediator extends Mediator
 {
@@ -164,7 +162,6 @@ MediatorMap
 ### An Example Command
 The command we mapped above might look like this:
 ```
-@:rtti
 @:keepSub
 class UserSignInCommand extends Command
 {
